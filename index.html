@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Mi Amor ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', cursive;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background: radial-gradient(circle at top,#ff9ec4,#ff4d88);
+}
+
+/* Fondo corazones */
+.heart-bg{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:0;
+}
+
+.heart-bg span{
+    position:absolute;
+    color:rgba(255,255,255,0.6);
+    animation:float 8s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(100vh) scale(0.5);}
+    100%{transform:translateY(-10vh) scale(1.2);}
+}
+
+/* Carta */
+.carta{
+    position:relative;
+    width:92%;
+    max-width:650px;
+    background:white;
+    border-radius:30px;
+    padding:45px;
+    text-align:center;
+    box-shadow:0 30px 70px rgba(0,0,0,0.35);
+    animation:drop 1.5s ease;
+    z-index:2;
+}
+
+@keyframes drop{
+    0%{transform:translateY(-120vh) rotate(-8deg);}
+    100%{transform:translateY(0) rotate(0);}
+}
+
+h1{
+    font-size:2.3rem;
+    margin-bottom:10px;
+    background:linear-gradient(45deg,#ff2e75,#ff69b4,#ff1493);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{text-shadow:0 0 10px #ff9ec4;}
+    to{text-shadow:0 0 25px #ff2e75;}
+}
+
+.sub{
+    font-size:1.2rem;
+    margin-bottom:20px;
+    color:#555;
+}
+
+.botones{
+    margin-top:20px;
+    transition:opacity 0.8s ease;
+}
+
+button{
+    padding:14px 28px;
+    border:none;
+    border-radius:35px;
+    font-size:1.1rem;
+    font-weight:bold;
+    cursor:pointer;
+    margin:12px;
+    transition:0.3s;
+}
+
+.si{
+    background:#ff2e75;
+    color:white;
+}
+
+.si:hover{
+    transform:scale(1.15);
+    background:#ff4d88;
+}
+
+.no{
+    background:#aaa;
+    color:white;
+}
+
+.no:hover{
+    transform:translateX(60px);
+}
+
+/* Mensaje final */
+#mensaje{
+    margin-top:25px;
+    font-size:1.35rem;
+    font-weight:bold;
+    line-height:1.7;
+    display:none;
+    white-space:pre-line;
+    background:linear-gradient(45deg,#ff2e75,#ff69b4);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:fadeIn 2s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+/* Explosión corazones */
+.explosion{
+    position:absolute;
+    font-size:30px;
+    animation:explode 1.5s ease forwards;
+}
+
+@keyframes explode{
+    0%{transform:scale(0);}
+    100%{transform:scale(3); opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="heart-bg" id="hearts"></div>
+
+<div class="carta">
+    <h1>💖 Mi Amor 💖</h1>
+    <div class="sub" id="pregunta">
+        Mi hermosa princesa 👑💗<br>
+        ¿Quieres ser mi San Valentín? ❤️🌹
+    </div>
+
+    <div class="botones" id="botones">
+        <button class="si" onclick="aceptar()">Sí 💘</button>
+        <button class="no">No 😢</button>
+    </div>
+
+    <div id="mensaje"></div>
+</div>
+
+<script>
+
+// Fondo corazones
+function fondoCorazones(){
+    const cont=document.getElementById("hearts");
+    setInterval(()=>{
+        let heart=document.createElement("span");
+        heart.innerHTML="💗";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.fontSize=(18+Math.random()*30)+"px";
+        cont.appendChild(heart);
+        setTimeout(()=>heart.remove(),8000);
+    },350);
+}
+fondoCorazones();
+
+// Escribir texto
+function escribirTexto(texto){
+    let i=0;
+    const cont=document.getElementById("mensaje");
+    cont.style.display="block";
+    let intervalo=setInterval(()=>{
+        cont.innerHTML+=texto.charAt(i);
+        i++;
+        if(i>=texto.length) clearInterval(intervalo);
+    },25);
+}
+
+function aceptar(){
+    document.getElementById("botones").style.opacity="0";
+    setTimeout(()=>{
+        document.getElementById("botones").style.display="none";
+        document.getElementById("pregunta").style.display="none";
+    },800);
+
+    const texto=`Desde que llegaste a mi vida todo tiene más sentido ❤️.
+Tu hermosa sonrisa alegra mis días, me da mucha felicidad de tener a la mejor novia del mundo mundial 👑💖.
+No necesito nada más cuando estoy contigo 💕.
+Solo quiero seguir a tu ladito y siempre juntitos poke yo siempre quiero estar contigo, poke siempre te extraño 💞.
+No tienes idea de lo especial que eres para mi , quiero hacerte siempre muy feliz❤️.
+Gracias por aceptar ser mi San Valentín 💗.Espero que te guste este lindo detalle👑💖.
+Te amo mucho ❤️❤️❤️❤️❤️❤️ 👑💖`;
+
+    escribirTexto(texto);
+
+    for(let i=0;i<30;i++){
+        let corazon=document.createElement("div");
+        corazon.className="explosion";
+        corazon.innerHTML="💖";
+        corazon.style.left=Math.random()*100+"vw";
+        corazon.style.top=Math.random()*100+"vh";
+        document.body.appendChild(corazon);
+        setTimeout(()=>corazon.remove(),1500);
+    }
+}
+
+</script>
+
+</body>
+</html>
